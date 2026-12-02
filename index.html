@@ -7,10 +7,10 @@
 /* VOICE occasion, warm and light
    IDEA a musical score: every good deed is a note, and together they swell into "kindissimo", like fortissimo
    PICTURE a staff of notes rising in a crescendo hairpin to the word kindissimo
-   COLOUR sunny yellow field, deep ink, coral accent, white
+   COLOUR Limone: pale lemon field, deep teal ink, turquoise accent, small coral hearts, white
    TYPE DM Serif Display (italic like dynamics marks) + Inter
    LAYOUT laptop: title top-left, score full width below; phone: title, score, button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12122a);--ink:light-dark(#1b1b3a,#f4f1ff);--sun:light-dark(#ffd23f,#2b2560);--coral:#ff5a5f;--soft:light-dark(#fff6d6,#1c1a40);--line:light-dark(#1b1b3a,#f4f1ff);--muted:light-dark(#4a4a68,#c9c4e8)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b2a30);--ink:light-dark(#0e3b43,#eefaf8);--sun:light-dark(#ffe9a8,#123a40);--sun1:light-dark(#fff6cf,#0f333a);--coral:light-dark(#138f8a,#3cc6bf);--heart:#ff7a59;--soft:light-dark(#e6f5f3,#10363c);--line:light-dark(#0e3b43,#eefaf8);--muted:light-dark(#3e5f64,#b9d6d3)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -18,7 +18,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.hero{background:linear-gradient(160deg,var(--sun1),var(--sun));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(24px,4vw,48px)}
 .logo{font:italic 28px/1 "DM Serif Display",Georgia,serif;text-decoration:none}
 nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
@@ -43,6 +43,7 @@ h2{font:400 clamp(32px,4vw,48px)/1.05 "DM Serif Display",Georgia,serif;letter-sp
 .list b{display:block;font-size:17px}
 .join{background:var(--ink);color:var(--bg)}
 .join .btn{background:var(--coral);color:#fff}
+.join .btn:hover{background:var(--heart)}
 form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 input{flex:1 1 260px;font:16px Inter,sans-serif;padding:14px 18px;border-radius:999px;border:2px solid var(--bg);background:transparent;color:var(--bg)}
 input::placeholder{color:color-mix(in srgb,var(--bg) 60%,transparent)}
@@ -75,15 +76,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
     <h2>How it works</h2>
     <div class="steps">
       <div class="step">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="62" r="46" fill="var(--sun)"/><path d="M100 92 C60 66 64 38 84 38 C94 38 100 48 100 48 C100 48 106 38 116 38 C136 38 140 66 100 92Z" fill="var(--coral)"/></svg>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="62" r="46" fill="var(--sun)"/><path d="M100 92 C60 66 64 38 84 38 C94 38 100 48 100 48 C100 48 106 38 116 38 C136 38 140 66 100 92Z" fill="var(--heart)"/></svg>
         <div><h3>Do one good thing</h3><p>Carry a neighbour's shopping. Give someone a smile. Let the person behind you go first in the queue. Or, now and then, help a stranger fix a flat tyre. Small is perfect.</p></div>
       </div>
       <div class="step">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="62" y="12" width="76" height="100" rx="12" fill="var(--ink)"/><rect x="70" y="24" width="60" height="44" rx="4" fill="var(--sun)"/><path d="M100 60 C86 51 88 41 95 41 C98 41 100 45 100 45 C100 45 102 41 105 41 C112 41 114 51 100 60Z" fill="var(--coral)"/><rect x="70" y="76" width="44" height="6" rx="3" fill="var(--bg)"/><rect x="70" y="88" width="30" height="6" rx="3" fill="var(--bg)"/></svg>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="62" y="12" width="76" height="100" rx="12" fill="var(--ink)"/><rect x="70" y="24" width="60" height="44" rx="4" fill="var(--sun)"/><path d="M100 60 C86 51 88 41 95 41 C98 41 100 45 100 45 C100 45 102 41 105 41 C112 41 114 51 100 60Z" fill="var(--heart)"/><rect x="70" y="76" width="44" height="6" rx="3" fill="var(--bg)"/><rect x="70" y="88" width="30" height="6" rx="3" fill="var(--bg)"/></svg>
         <div><h3>Share it in a minute</h3><p>Yours, or a kindness you saw someone else do. One line is enough. A photo is optional, because the best moments are often not for the camera.</p></div>
       </div>
       <div class="step">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="46" cy="64" r="22" fill="var(--sun)"/><circle cx="154" cy="64" r="22" fill="var(--sun)"/><path d="M72 64 H124" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M116 54 L128 64 L116 74" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="40" r="8" fill="var(--coral)"/></svg>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="46" cy="64" r="22" fill="var(--sun)"/><circle cx="154" cy="64" r="22" fill="var(--sun)"/><path d="M72 64 H124" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M116 54 L128 64 L116 74" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="40" r="8" fill="var(--heart)"/></svg>
         <div><h3>Pass it on</h3><p>Challenge a friend to do the next one. Watch your kindness travel from person to person.</p></div>
       </div>
     </div>
