@@ -62,7 +62,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
     <div class="top">
       <h1>One small kindness. Then another. Then everyone.</h1>
       <div>
-        <p class="lead">Kindissimo is a social network for good deeds. Do something kind, share it in a minute, and pass the challenge on to a friend.</p>
+        <p class="lead">Kindissimo is a social network for good deeds, big and small. Share a kindness you did or one you saw, and pass the challenge on to a friend.</p>
         <a class="btn" href="#join">Join the early list</a>
       </div>
     </div>
@@ -76,11 +76,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
     <div class="steps">
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="62" r="46" fill="var(--sun)"/><path d="M100 92 C60 66 64 38 84 38 C94 38 100 48 100 48 C100 48 106 38 116 38 C136 38 140 66 100 92Z" fill="var(--coral)"/></svg>
-        <div><h3>Do one good thing</h3><p>Carry a neighbour's shopping, plant a tree, teach someone a skill. Big or small, it counts.</p></div>
+        <div><h3>Do one good thing</h3><p>Carry a neighbour's shopping. Give someone a smile. Let the person behind you go first in the queue. Small is perfect.</p></div>
       </div>
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="62" y="12" width="76" height="100" rx="12" fill="var(--ink)"/><rect x="70" y="24" width="60" height="44" rx="4" fill="var(--sun)"/><path d="M100 60 C86 51 88 41 95 41 C98 41 100 45 100 45 C100 45 102 41 105 41 C112 41 114 51 100 60Z" fill="var(--coral)"/><rect x="70" y="76" width="44" height="6" rx="3" fill="var(--bg)"/><rect x="70" y="88" width="30" height="6" rx="3" fill="var(--bg)"/></svg>
-        <div><h3>Share it in a minute</h3><p>A photo and one line. No likes to chase, no ads in your feed, just what people did today.</p></div>
+        <div><h3>Share it in a minute</h3><p>Yours, or a kindness you saw someone else do. One line is enough. A photo is optional, because the best moments are often not for the camera.</p></div>
       </div>
       <div class="step">
         <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="46" cy="64" r="22" fill="var(--sun)"/><circle cx="154" cy="64" r="22" fill="var(--sun)"/><path d="M72 64 H124" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M116 54 L128 64 L116 74" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="40" r="8" fill="var(--coral)"/></svg>
@@ -126,7 +126,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
 <script>
 {
   const s=document.getElementById('score');
-  const deeds=['helped','shared','planted','taught','gave','listened','cooked','fixed','smiled','carried'];
+  const deeds=['smiled','waited','thanked','listened','shared','helped','carried','cheered','called','gave'];
   const draw=()=>{
     const W=s.clientWidth,H=s.clientHeight,top=H*0.18,gap=Math.max(10,H*0.09),narrow=W<520;
     const n=narrow?6:deeds.length,endX=W*(narrow?0.55:0.68);
