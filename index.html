@@ -29,7 +29,7 @@ h1{font:400 clamp(40px,6vw,72px)/1.05 "DM Serif Display",Georgia,serif;letter-sp
 .btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 26px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--coral);color:#fff}
 .btn:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.fig{position:relative;height:clamp(240px,30vw,360px);margin-top:clamp(20px,3vw,36px)}
+.fig{position:relative;height:clamp(300px,30vw,360px);margin-top:clamp(20px,3vw,36px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 h2{font:400 clamp(32px,4vw,48px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px}
@@ -129,21 +129,26 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
   const s=document.getElementById('score');
   const deeds=['smiled','waited','thanked','listened','shared','helped','carried','cheered','called','gave'];
   const draw=()=>{
-    const W=s.clientWidth,H=s.clientHeight,top=H*0.18,gap=Math.max(10,H*0.09),narrow=W<520;
-    const n=narrow?6:deeds.length,endX=W*(narrow?0.55:0.68);
+    const W=s.clientWidth,H=s.clientHeight,top=H*0.22,gap=Math.max(10,H*0.085);
+    const fs=Math.max(30,Math.min(72,W*0.075)),wordW=fs*4.9,stacked=W<640;
+    const x0=36,x1=stacked?W-40:W-wordW-56,span=x1-x0;
+    const n=Math.max(4,Math.min(deeds.length,Math.floor(span/78)+1)),step=span/(n-1);
+    const rMax=Math.min(16,step*0.32);
     let out='';
-    for(let i=0;i<5;i++){const y=top+i*gap;out+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--line)" stroke-opacity=".35" stroke-width="1.5"/>`;}
-    const mid=top+2*gap;
+    for(let i=0;i<5;i++){const y=top+i*gap;out+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--line)" stroke-opacity=".3" stroke-width="1.5"/>`;}
+    const mid=top+2*gap,ly=top+4*gap+30;
     for(let i=0;i<n;i++){
-      const t=i/(n-1),x=24+t*(endX-60),y=mid+gap*1.5-t*gap*3,r=6+t*10;
-      out+=`<g class="note" style="animation-delay:${i*0.08}s"><ellipse cx="${x}" cy="${y}" rx="${r*1.3}" ry="${r}" transform="rotate(-20 ${x} ${y})" fill="${i===n-1?'var(--coral)':'var(--ink)'}"/><line x1="${x+r*1.2}" y1="${y}" x2="${x+r*1.2}" y2="${y-r*4}" stroke="var(--ink)" stroke-width="2.5"/>`;
-      if(!narrow) out+=`<text x="${x}" y="${top+4*gap+28}" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="var(--ink)">${deeds[i]}</text>`;
-      out+='</g>';
+      const t=i/(n-1),x=x0+t*span,y=mid+gap*1.5-t*gap*3,r=5+t*(rMax-5);
+      out+=`<g class="note" style="animation-delay:${i*0.08}s"><ellipse cx="${x}" cy="${y}" rx="${r*1.3}" ry="${r}" transform="rotate(-20 ${x} ${y})" fill="${i===n-1?'var(--coral)':'var(--ink)'}"/><line x1="${x+r*1.2}" y1="${y}" x2="${x+r*1.2}" y2="${y-r*3.6}" stroke="var(--ink)" stroke-width="2.5"/>`;
+      out+=`<text x="${x}" y="${ly}" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="var(--ink)">${deeds[i]}</text></g>`;
     }
-    const hy=top+4*gap+(narrow?30:56),hx0=24,hx1=endX;
-    out+=`<path d="M${hx0} ${hy} L${hx1} ${hy-gap*0.9} M${hx0} ${hy} L${hx1} ${hy+gap*0.9}" stroke="var(--coral)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-    const fs=Math.min(narrow?40:72,W*0.09);
-    out+=`<text x="${narrow?W-8:W-4}" y="${mid+fs*0.35}" text-anchor="end" font-size="${fs}" font-style="italic" font-family="'DM Serif Display',Georgia,serif" fill="var(--ink)" style="paint-order:stroke;stroke:var(--sun);stroke-width:8px">kindissimo</text>`;
+    const hy=ly+28;
+    out+=`<path d="M${x0} ${hy} L${x1} ${hy-gap*0.8} M${x0} ${hy} L${x1} ${hy+gap*0.8}" stroke="var(--coral)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if(stacked){
+      out+=`<text x="${W/2}" y="${hy+gap*0.8+fs}" text-anchor="middle" font-size="${fs}" font-style="italic" font-family="'DM Serif Display',Georgia,serif" fill="var(--ink)">kindissimo</text>`;
+    }else{
+      out+=`<text x="${W-8}" y="${mid+fs*0.35}" text-anchor="end" font-size="${fs}" font-style="italic" font-family="'DM Serif Display',Georgia,serif" fill="var(--ink)" style="paint-order:stroke;stroke:var(--sun);stroke-width:8px">kindissimo</text>`;
+    }
     s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${out}</svg>`;
   };
   const ro=new ResizeObserver(draw);ro.observe(s);
