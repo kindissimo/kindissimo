@@ -1,0 +1,156 @@
+<title>Kindissimo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kindissimo is a social network for good deeds. Do one, share it, pass it on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and light
+   IDEA a musical score: every good deed is a note, and together they swell into "kindissimo", like fortissimo
+   PICTURE a staff of notes rising in a crescendo hairpin to the word kindissimo
+   COLOUR sunny yellow field, deep ink, coral accent, white
+   TYPE DM Serif Display (italic like dynamics marks) + Inter
+   LAYOUT laptop: title top-left, score full width below; phone: title, score, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12122a);--ink:light-dark(#1b1b3a,#f4f1ff);--sun:light-dark(#ffd23f,#2b2560);--coral:#ff5a5f;--soft:light-dark(#fff6d6,#1c1a40);--line:light-dark(#1b1b3a,#f4f1ff);--muted:light-dark(#4a4a68,#c9c4e8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(24px,4vw,48px)}
+.logo{font:italic 28px/1 "DM Serif Display",Georgia,serif;text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:500}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font:400 clamp(40px,6vw,72px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:0}
+.lead{font-size:18px;max-width:34em;margin:0 0 20px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 26px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--coral);color:#fff}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.fig{position:relative;height:clamp(240px,30vw,360px);margin-top:clamp(20px,3vw,36px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+h2{font:400 clamp(32px,4vw,48px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px}
+.step svg{width:100%;height:120px;display:block;margin-bottom:12px}
+.step h3{font:400 26px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 6px}
+.step p{margin:0;color:var(--muted)}
+.biz{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--line) 20%,transparent)}
+.list b{display:block;font-size:17px}
+.join{background:var(--ink);color:var(--bg)}
+.join .btn{background:var(--coral);color:#fff}
+form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+input{flex:1 1 260px;font:16px Inter,sans-serif;padding:14px 18px;border-radius:999px;border:2px solid var(--bg);background:transparent;color:var(--bg)}
+input::placeholder{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.ok{margin-top:14px;font-weight:500}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+@media(max-width:760px){.top,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.step svg{height:96px;margin:0}}
+@media(prefers-reduced-motion:no-preference){.note{animation:pop .6s ease-out both}}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">Kindissimo</a>
+      <ul><li><a href="#how">How it works</a></li><li><a href="#companies">For companies</a></li><li><a href="#join">Join</a></li></ul>
+    </nav>
+    <div class="top">
+      <h1>One small kindness. Then another. Then everyone.</h1>
+      <div>
+        <p class="lead">Kindissimo is a social network for good deeds. Do something kind, share it in a minute, and pass the challenge on to a friend.</p>
+        <a class="btn" href="#join">Join the early list</a>
+      </div>
+    </div>
+    <div class="fig" id="score" role="img" aria-label="A musical staff where single notes grow louder into the word kindissimo"></div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="62" r="46" fill="var(--sun)"/><path d="M100 92 C60 66 64 38 84 38 C94 38 100 48 100 48 C100 48 106 38 116 38 C136 38 140 66 100 92Z" fill="var(--coral)"/></svg>
+        <div><h3>Do one good thing</h3><p>Carry a neighbour's shopping, plant a tree, teach someone a skill. Big or small, it counts.</p></div>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="62" y="12" width="76" height="100" rx="12" fill="var(--ink)"/><rect x="70" y="24" width="60" height="44" rx="4" fill="var(--sun)"/><path d="M100 60 C86 51 88 41 95 41 C98 41 100 45 100 45 C100 45 102 41 105 41 C112 41 114 51 100 60Z" fill="var(--coral)"/><rect x="70" y="76" width="44" height="6" rx="3" fill="var(--bg)"/><rect x="70" y="88" width="30" height="6" rx="3" fill="var(--bg)"/></svg>
+        <div><h3>Share it in a minute</h3><p>A photo and one line. No likes to chase, no ads in your feed, just what people did today.</p></div>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="46" cy="64" r="22" fill="var(--sun)"/><circle cx="154" cy="64" r="22" fill="var(--sun)"/><path d="M72 64 H124" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M116 54 L128 64 L116 74" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="40" r="8" fill="var(--coral)"/></svg>
+        <div><h3>Pass it on</h3><p>Challenge a friend to do the next one. Watch your kindness travel from person to person.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band biz" id="companies">
+  <div class="wrap split">
+    <div>
+      <h2>For companies</h2>
+      <p class="lead">Give your team a simple way to do good together, and see the impact in one place.</p>
+      <a class="btn" href="#join">Ask about a pilot</a>
+    </div>
+    <ul class="list">
+      <li><b>Team challenges</b>A month of kind acts for your staff, with a live board everyone can follow.</li>
+      <li><b>Impact report</b>A clear summary of what your people did, ready for your CSR and ESG pages.</li>
+      <li><b>Branded challenges</b>Invite the public to join a cause your brand stands behind.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <h2>Be one of the first</h2>
+    <p class="lead">We are launching in Ireland and the Netherlands first. Leave your email and we will invite you when the doors open.</p>
+    <form id="f" novalidate>
+      <label for="email" hidden>Email address</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <button class="btn" type="submit">Join the list</button>
+    </form>
+    <p class="ok" id="ok" hidden></p>
+  </div>
+</section>
+
+<footer class="band">
+  <span>Kindissimo · Sofia, Bulgaria</span>
+  <span>Draft page, not yet public</span>
+</footer>
+
+<script>
+{
+  const s=document.getElementById('score');
+  const deeds=['helped','shared','planted','taught','gave','listened','cooked','fixed','smiled','carried'];
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,top=H*0.18,gap=Math.max(10,H*0.09),narrow=W<520;
+    const n=narrow?6:deeds.length,endX=W*(narrow?0.55:0.68);
+    let out='';
+    for(let i=0;i<5;i++){const y=top+i*gap;out+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--line)" stroke-opacity=".35" stroke-width="1.5"/>`;}
+    const mid=top+2*gap;
+    for(let i=0;i<n;i++){
+      const t=i/(n-1),x=24+t*(endX-60),y=mid+gap*1.5-t*gap*3,r=6+t*10;
+      out+=`<g class="note" style="animation-delay:${i*0.08}s"><ellipse cx="${x}" cy="${y}" rx="${r*1.3}" ry="${r}" transform="rotate(-20 ${x} ${y})" fill="${i===n-1?'var(--coral)':'var(--ink)'}"/><line x1="${x+r*1.2}" y1="${y}" x2="${x+r*1.2}" y2="${y-r*4}" stroke="var(--ink)" stroke-width="2.5"/>`;
+      if(!narrow) out+=`<text x="${x}" y="${top+4*gap+28}" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="var(--ink)">${deeds[i]}</text>`;
+      out+='</g>';
+    }
+    const hy=top+4*gap+(narrow?30:56),hx0=24,hx1=endX;
+    out+=`<path d="M${hx0} ${hy} L${hx1} ${hy-gap*0.9} M${hx0} ${hy} L${hx1} ${hy+gap*0.9}" stroke="var(--coral)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    const fs=Math.min(narrow?40:72,W*0.09);
+    out+=`<text x="${narrow?W-8:W-4}" y="${mid+fs*0.35}" text-anchor="end" font-size="${fs}" font-style="italic" font-family="'DM Serif Display',Georgia,serif" fill="var(--ink)" style="paint-order:stroke;stroke:var(--sun);stroke-width:8px">kindissimo</text>`;
+    s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${out}</svg>`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+  const f=document.getElementById('f'),ok=document.getElementById('ok'),em=document.getElementById('email');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!em.value.includes('@')){ok.textContent='Please enter a valid email address.';ok.hidden=false;return;}
+    ok.textContent='Thank you. This is a draft page, so your email was not saved yet.';ok.hidden=false;f.reset();
+  });
+}
+</script>
