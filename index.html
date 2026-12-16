@@ -48,6 +48,7 @@ form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 input{flex:1 1 260px;font:16px Inter,sans-serif;padding:14px 18px;border-radius:999px;border:2px solid var(--bg);background:transparent;color:var(--bg)}
 input::placeholder{color:color-mix(in srgb,var(--bg) 60%,transparent)}
 .ok{margin-top:14px;font-weight:500}
+.fine{margin-top:10px;opacity:.8}.fine a{color:inherit}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
 @media(max-width:760px){.top,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.step svg{height:96px;margin:0}}
 @media(prefers-reduced-motion:no-preference){.note{animation:pop .6s ease-out both}}
@@ -110,12 +111,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
   <div class="wrap">
     <h2>Be one of the first</h2>
     <p class="lead">We are launching in Ireland and the Netherlands first. Leave your email and we will invite you when the doors open.</p>
-    <form id="f" novalidate>
+    <form id="f" action="https://assets.mailerlite.com/jsonp/2866127/forms/206992814896055695/subscribe" method="post" target="_blank" novalidate>
       <label for="email" hidden>Email address</label>
-      <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input id="email" name="fields[email]" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
       <button class="btn" type="submit">Join the list</button>
     </form>
     <p class="ok" id="ok" hidden></p>
+    <p class="fine"><small>We will send you one email to confirm. No spam, unsubscribe any time. See our <a href="privacy.html">privacy notice</a>.</small></p>
   </div>
 </section>
 
@@ -156,7 +159,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
   f.addEventListener('submit',e=>{
     e.preventDefault();
     if(!em.value.includes('@')){ok.textContent='Please enter a valid email address.';ok.hidden=false;return;}
-    ok.textContent='Thank you. This is a draft page, so your email was not saved yet.';ok.hidden=false;f.reset();
+    const b=f.querySelector('button');b.disabled=true;
+    fetch(f.action,{method:'POST',body:new FormData(f)})
+      .then(r=>r.json()).then(d=>{
+        if(d&&d.success){ok.textContent='Almost there. Check your inbox and confirm your email.';f.reset();}
+        else{ok.textContent='Something went wrong. Please try again in a moment.';}
+      })
+      .catch(()=>{f.submit();ok.textContent='Almost there. Check your inbox and confirm your email.';})
+      .finally(()=>{ok.hidden=false;b.disabled=false;});
   });
 }
 </script>
