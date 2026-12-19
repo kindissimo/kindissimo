@@ -153,7 +153,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
     }
     s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${out}</svg>`;
   };
-  const ro=new ResizeObserver(draw);ro.observe(s);
+  draw();const ro=new ResizeObserver(draw);ro.observe(s);
   const f=document.getElementById('f'),ok=document.getElementById('ok'),em=document.getElementById('email');
   f.addEventListener('submit',e=>{
     e.preventDefault();
