@@ -1,3 +1,4 @@
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Kindissimo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Kindissimo is a social network for good deeds. Do one, share it, pass it on.">
@@ -19,7 +20,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:linear-gradient(160deg,var(--sun1),var(--sun));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(24px,4vw,48px)}
-.logo{font:italic 28px/1 "DM Serif Display",Georgia,serif;text-decoration:none}
+.logo{display:inline-block;line-height:0}.logo img{height:30px;width:auto}
 nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;font-weight:500}
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
@@ -57,7 +58,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
 <header class="band hero">
   <div class="wrap">
     <nav>
-      <a class="logo" href="#">Kindissimo</a>
+      <a class="logo" href="#"><img src="logo.svg" alt="Kindissimo" width="160" height="30"></a>
       <ul><li><a href="#how">How it works</a></li><li><a href="#companies">For companies</a></li><li><a href="#join">Join</a></li></ul>
     </nav>
     <div class="top">
@@ -146,9 +147,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
     }
     const hy=ly+8;
     if(stacked){
-      out+=`<text x="${W/2}" y="${hy+gap*0.8+fs}" text-anchor="middle" font-size="${fs}" font-style="italic" font-family="'DM Serif Display',Georgia,serif" fill="var(--ink)">kindissimo</text>`;
+      out+=`<image href="logo.svg" x="${(W-wordW)/2}" y="${hy+gap*0.8}" width="${wordW}" height="${wordW*0.187}"/>`;
     }else{
-      out+=`<text x="${W-8}" y="${mid+fs*0.35}" text-anchor="end" font-size="${fs}" font-style="italic" font-family="'DM Serif Display',Georgia,serif" fill="var(--ink)" >kindissimo</text>`;
+      out+=`<image href="logo.svg" x="${W-wordW-8}" y="${mid-wordW*0.187*0.6}" width="${wordW}" height="${wordW*0.187}"/>`;
     }
     s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${out}</svg>`;
   };
